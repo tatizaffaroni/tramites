@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Presupuesto</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="AZ_pres_estilos.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE BOTONES -->
+  <div class="barra-acciones">
+    <button id="btn-imprimir" class="btn-flotante btn-pdf" title="Imprimir o Guardar PDF">
+      🖨️ Imprimir / PDF
+    </button>
+    <button id="btn-whatsapp" class="btn-flotante btn-wsp" title="Compartir por WhatsApp">
+      💬 WhatsApp
+    </button>
+    <button id="btn-email" class="btn-flotante btn-mail" title="Enviar por Correo">
+      ✉️ Email
+    </button>
+  </div>
+
+  <div class="hoja-a4">
+    <!-- 1. MEMBRETE -->
+    <header class="membrete">
+      <div class="contenedor-logo">
+        <img src="AZ_pres_logo.svg" alt="Logotipo">
+      </div>
+      <div class="contenedor-presupuesto">
+        <p>PRESUPUESTO N°: <span id="numero">0000</span></p>
+        <p>Fecha: <span id="fecha"></span></p>
+        <p>Validez: <span id="validez"></span></p>
+      </div>
+    </header>
+
+    <!-- 2. CONTENIDO -->
+    <main class="contenido">
+      <div class="bloque-pastilla">
+        <span class="titulo-pastilla">INSTRUMENTO:</span>
+        <div class="pastilla-rosada" id="instrumento"></div>
+      </div>
+
+      <div class="bloque-pastilla">
+        <span class="titulo-pastilla">DETALLE:</span>
+        <div class="pastilla-rosada">
+          <table class="tabla-detalle">
+            <tbody>
+              <tr id="fila0"><td id="detalle0"></td><td id="precio0"></td></tr>
+              <tr id="fila1"><td id="detalle1"></td><td id="precio1"></td></tr>
+              <tr id="fila2"><td id="detalle2"></td><td id="precio2"></td></tr>
+              <tr id="fila3"><td id="detalle3"></td><td id="precio3"></td></tr>
+              <tr id="fila4"><td id="detalle4"></td><td id="precio4"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bloque-pastilla">
+        <span class="titulo-pastilla">PRECIO:</span>
+        <div class="pastilla-rosada" id="precio-letras"></div>
+      </div>
+
+      <div class="bloque-total">
+        <span class="titulo-pastilla">TOTAL:</span>
+        <div class="pastilla-total" id="total"></div>
+      </div>
+    </main>
+
+    <!-- 3. INFORMACIÓN -->
+    <section class="informacion">
+      <div class="columna-info">
+        <span class="titulo-pastilla">OBSERVACIONES:</span>
+        <div class="pastilla-info">
+          <p id="observaciones"></p>
+        </div>
+      </div>
+
+      <div class="columna-info">
+        <span class="titulo-pastilla">INFORMACIÓN BANCARIA:</span>
+        <div class="pastilla-info">
+          <p><strong>Nombre del Titular:</strong> Zaffaroni Andrea Romina</p>
+          <p><strong>N° de Cuenta:</strong> CA $ 16302210460874</p>
+          <p><strong>Alias:</strong> escribania.zaffaroni</p>
+          <p><strong>CBU:</strong> 0110221730022104608747</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PIE DE PÁGINA FIJO -->
+    <footer class="pie-pagina">
+      <p>Junín N° 1154; Piso 10; Oficina 1. Corrientes; Capital</p>
+      <p>E-Mail: andrearominazaffaroni@gmail.com</p>
+      <p>Teléfono: 379 422-2863</p>
+    </footer>
+
+  </div>
+
+  <script src="AZ_pres_script.js"></script>
+
+</body>
+</html>
+
