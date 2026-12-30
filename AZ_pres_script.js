@@ -116,7 +116,7 @@ function numeroALetras(cantidad) {
  // letras = letras.charAt(0).toUpperCase() + letras.slice(1);
 
   // Regla gramatical: "un millón DE pesos" / "dos millones DE pesos" si termina en 000.000
-  let moneda = enteros === 1 ? " peso" : " pesos";
+  let moneda = enteros === 1 ? "Peso, " : "Pesos, ";
   if (enteros >= 1000000 && enteros % 1000000 === 0) {
     moneda = "Pesos, ";
   }
