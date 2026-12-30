@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!detalle && precioNum === 0) {
       fila.classList.add("fila-oculta");
     } else {
-      celdaDetalle.textContent = detalle;
+      celdaDetalle.textContent = detalle.charAt(0).toUpperCase() + detalle.slice(1);
       celdaPrecio.textContent = precioNum > 0 ? formatearMoneda(precioNum) : "";
       sumaTotal += precioNum;
     }
@@ -113,15 +113,15 @@ function numeroALetras(cantidad) {
   const centavos = Math.round((cantidad - enteros) * 100);
 
   let letras = convertirEnteros(enteros).trim();
-  letras = letras.charAt(0).toUpperCase() + letras.slice(1);
+ // letras = letras.charAt(0).toUpperCase() + letras.slice(1);
 
   // Regla gramatical: "un millón DE pesos" / "dos millones DE pesos" si termina en 000.000
   let moneda = enteros === 1 ? " peso" : " pesos";
   if (enteros >= 1000000 && enteros % 1000000 === 0) {
-    moneda = " de pesos";
+    moneda = "Pesos, ";
   }
 
-  let resultado = letras + moneda;
+  let resultado = moneda + letras;
 
   if (centavos > 0) {
     const letrasCentavos = convertirEnteros(centavos).trim();
